@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caide Lander, mechatronics engineer</title>
+<meta name="description" content="Six projects by Caide Lander, each followed from the part that failed to the measurement that proved it.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="top">
+  <a href="#top" class="name">Caide Lander</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="say">
+    <p class="role">Mechatronics engineer, Seoul</p>
+    <h1 id="hero-title">The interesting part is where systems meet.</h1>
+    <p class="lead">This robot kept turning too far. Nothing on the board was broken. Follow the fault.</p>
+    <div class="lens" role="group" aria-label="Follow the fault">
+      <button type="button" data-step="0" aria-pressed="true"><b>Battery</b><span>8.3 V, not 7.6 V</span></button>
+      <button type="button" data-step="1" aria-pressed="false"><b>Motor driver</b><span>passes on 14% more</span></button>
+      <button type="button" data-step="2" aria-pressed="false"><b>Controller</b><span>turns by the clock</span></button>
+    </div>
+    <p class="found" id="found" aria-live="polite"></p>
+  </div>
+  <figure class="board">
+    <div class="photo">
+      <img src="assets/board.webp" width="735" height="800" fetchpriority="high" alt="Hand-soldered circuit board with an Arduino Nano 33 IoT, three blue level shifters, coloured wires, and white battery and motor-driver connectors.">
+      <svg viewBox="0 0 735 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><mask id="hole"><rect width="735" height="800" fill="#fff"/><rect class="cut" rx="10" fill="#000"/></mask></defs>
+        <rect class="shade" width="735" height="800" mask="url(#hole)"/>
+        <path class="trace" pathLength="1" d=""/>
+        <rect class="ring" rx="10"/>
+      </svg>
+    </div>
+    <figcaption>The robot's control board. Lloyd Ross and I designed it, and I soldered it by hand. Photo from our 2023 report, printed labels removed.</figcaption>
+  </figure>
+</section>
+
+<div id="work"></div>
+
+<section class="case robot" id="robot" aria-labelledby="robot-title">
+  <h2 id="robot-title">Maze-solving robot</h2>
+  <div class="prose">
+    <p>The robot follows lines, measures its distance to objects and remembers which branch had the closest one. Its turns were timed: 2.5 rad/s for 2.1 seconds. That only works if the motors always run at the same speed, and a freshly overcharged battery made them faster.</p>
+    <p>Using the wheel encoders to control turns would have fixed the cause. Our version of that was too unreliable on the hardware, so we fixed the condition instead: only batteries charged to 7.6 V went into the robot.</p>
+    <p>On demo day it solved the maze and detected every object, then failed to return to the closest one.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>My part</dt><dd>Designed the board with Lloyd Ross, then wired and soldered it. Programmed distance control, line following and state logic in Simulink.</dd></div>
+    <div><dt>Team</dt><dd>Lloyd Ross and Imraan Hartley</dd></div>
+    <div><dt>Built</dt><dd>University of Cape Town, 2023</dd></div>
+  </dl>
+</section>
+
+<section class="case dark" id="converter" aria-labelledby="converter-title">
+  <h2 id="converter-title">A sensor lies. How long until the controller notices?</h2>
+  <div class="prose"><p>This PLC program powers up a magnet's supply, ramps the current and shuts down safely. Here, one of its two current sensors sticks at zero, so the controller pushes harder.<span class="screen"> Drag along the run to watch it notice.</span></p></div>
+  <div class="run">
+    <div class="read" aria-live="off">
+      <p><span>Real current</span><b id="amps">400 A</b></p>
+      <p><span>State</span><b id="state">On</b></p>
+      <p><span>Time</span><b id="clock">7.00 s</b></p>
+    </div>
+    <svg id="trace" viewBox="0 0 1000 330" role="img" aria-label="Simulated magnet current: it ramps to 400 amps, jumps to 429 amps when a sensor sticks at zero, then falls to zero after the controller trips."></svg>
+    <label class="scrub">Move through the run<input id="scan" type="range" min="0" max="1099" value="700"></label>
+    <p class="now" id="now"></p>
+  </div>
+  <div class="prose">
+    <p>The two sensors disagree, and it trips on the sixth 10 ms scan. In 800 random runs with a planted fault, every fault was caught in time. In 200 healthy runs, nothing tripped falsely.</p>
+    <p>The random runs also caught a mistake of mine: an invalid reading could reach the output for 50 ms. It now trips in the same scan.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>My part</dt><dd>Specification, fault rules and checks. Built with an AI coding agent, Claude Code.</dd></div>
+    <div><dt>Tested</dt><dd>148 tests pass. All 22 mistakes planted in the code were caught.</dd></div>
+    <div><dt>Limit</dt><dd>Simulation only. It has never run on a physical PLC.</dd></div>
+  </dl>
+</section>
+
+<section class="case nest" id="nest" aria-labelledby="nest-title">
+  <h2 id="nest-title">The coldest floor wasn't the right one</h2>
+  <div class="split">
+    <figure><img src="assets/bench.webp" width="1500" height="763" loading="lazy" alt="Lab bench with a power supply, a thermometer, floor samples, and a sample held by a weight on top of a black heat sink."><figcaption class="cap">The test bench at UCT. The sample on the black heat sink is being cooled from below.</figcaption></figure>
+    <div class="prose">
+      <p>Southern yellow-billed hornbills struggle to raise chicks when it gets too hot. Our team designed a cooled nest box, and I had to choose its floor: cold enough to help, but still wood under the birds' feet.</p>
+      <p>I tested nine floors at the same current. Bare aluminium got coldest. Thin wood veneer on aluminium came within 1 °C of it and passed the 15 °C target, so I chose that.</p>
+    </div>
+  </div>
+  <figure class="floors"><figcaption>How much each floor cooled, right above the cooler. The dashed line is the 15 °C target.</figcaption><ol><li style="--v:17"><span>Aluminium</span><b>17 °C</b></li><li class=chosen style="--v:16.2"><span>Wood veneer on aluminium</span><b>16.2 °C</b></li><li style="--v:12.7"><span>MDF</span><b>12.7 °C</b></li><li style="--v:12.2"><span>Hardwood MDF</span><b>12.2 °C</b></li><li style="--v:10.7"><span>Plywood</span><b>10.7 °C</b></li><li style="--v:7"><span>Hardwood MDF on aluminium</span><b>7 °C</b></li><li style="--v:6.7"><span>Cardboard on aluminium</span><b>6.7 °C</b></li><li style="--v:6.3"><span>MDF on aluminium</span><b>6.3 °C</b></li><li style="--v:4"><span>Plywood on aluminium</span><b>4 °C</b></li></ol></figure>
+  <div class="prose">
+    <p>What I'd change: I mostly measured the spot right above the cooler. Where I also measured the edge, plywood was 10.7 °C cooler in the middle and only 0.4 °C cooler at the side. I never measured the edge of the floor I chose. Next time I'd do that first.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>My part</dt><dd>The cooling tests, the choice of floor and the nest design.</dd></div>
+    <div><dt>Team</dt><dd>Longa Maimbo (monitoring) and Sivuyile Nose (solar power)</dd></div>
+    <div><dt>Limit</dt><dd>Bench tests starting at 21.2 °C. The housing was designed but not built.</dd></div>
+  </dl>
+</section>
+
+<section class="case" id="interpreter" aria-labelledby="interpreter-title">
+  <h2 id="interpreter-title">Korean in, English out, usually in under a second</h2>
+  <div class="prose"><p>A live interpreter that listens to Korean and speaks English. Every bar is one real run, from the end of the Korean speech to the start of the English audio.<span class="screen"> Pick one to see what was said.</span></p></div>
+  <div class="turns" id="turns" role="group" aria-label="30 timed translations"></div>
+  <p class="keys"><span class="k1">Deciding the speaker has finished</span><span class="k2">Translating</span><span class="k3">Starting to speak</span></p>
+  <p class="picked" id="picked" aria-live="polite"></p>
+  <div class="prose"><p>21 of the 30 runs took under a second. The median is 921 ms and the slowest was 1.8 seconds. When new speech interrupted it, the old sentence went silent within 11 ms in all 30 tests.</p></div>
+  <dl class="facts">
+    <div><dt>My part</dt><dd>Design, test method and checks. AI coding agents wrote much of the code.</dd></div>
+    <div><dt>Measured</dt><dd>30 warm runs of 12 synthetic clips on one PC in Seoul, up to the sound driver.</dd></div>
+    <div><dt>Limit</dt><dd>One synthetic voice and no background noise. Captions run on a smart-glasses emulator, not real glasses.</dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/LNDCAI001/hermes-halo-companion">hermes-halo-companion</a></dd></div>
+  </dl>
+</section>
+
+<section class="case" id="lander" aria-labelledby="lander-title">
+  <h2 id="lander-title">10,000 landings, 20 crashes</h2>
+  <div class="lander">
+    <canvas id="field" width="1600" height="400" role="img" aria-label="Ten thousand small squares, one for each simulated landing. Twenty are red."></canvas>
+    <p class="cap">One square for each simulated landing. Red squares are crashes; their positions here are arbitrary.</p>
+  </div>
+  <div class="split">
+    <div class="prose">
+      <p>I modelled a 4,000 kg planetary lander from its equations of motion and designed the controller that lands it upright. Then I ran the hardest scenario 10,000 times.</p>
+      <p>A landing faster than 2 m/s counts as a crash. All 20 crashes were close calls: the worst touched down at 2.23 m/s. I had first tried to save fuel, but that made landings less reliable, so I gave up the fuel.</p>
+    </div>
+    <figure><svg id="speeds" viewBox="0 0 520 150" role="img" aria-label="Touchdown speeds of the 20 crashes, between 2.02 and 2.23 metres per second, just over the 2 metres per second limit."></svg></figure>
+  </div>
+  <dl class="facts">
+    <div><dt>My part</dt><dd>All of it: model, LQR controller and testing in MATLAB and Simulink.</dd></div>
+    <div><dt>Built</dt><dd>University of Cape Town, 2024. Course mark 93%.</dd></div>
+    <div><dt>Limit</dt><dd>Simulation only.</dd></div>
+  </dl>
+</section>
+
+<section class="case" id="symbols" aria-labelledby="symbols-title">
+  <h2 id="symbols-title">99.78% on clean images, 50.42% on new handwriting</h2>
+  <div class="split">
+    <div class="prose">
+      <p>Two of us trained a neural network to recognise five handwritten symbols: alpha, beta, theta, pi and infinity. On images like the ones it learned from, it was almost perfect.</p>
+      <p>Then we tried it on a second set, drawn with a thicker pen and slightly blurred. Accuracy halved. The reverse was just as bad: a model trained on the second set failed on the first.</p>
+      <p>Changing the network's size mostly made much less difference than changing its training images. Training on both sets fixed most of the problem.</p>
+    </div>
+    <figure class="sets"><figcaption>How often each model was right</figcaption>
+      <h3>Trained on clean images</h3><ol><li style="--v:99.78"><span>Clean images</span><b>99.78%</b></li><li class="other" style="--v:50.42"><span>New handwriting</span><b>50.42%</b></li></ol>
+      <h3>Trained on new handwriting</h3><ol><li style="--v:91.31"><span>New handwriting</span><b>91.31%</b></li><li class="other" style="--v:39.64"><span>Clean images</span><b>39.64%</b></li></ol>
+      <h3>Trained on both</h3><ol><li style="--v:98.01"><span>A mix of both</span><b>98.01%</b></li></ol>
+    </figure>
+  </div>
+  <dl class="facts">
+    <div><dt>Team</dt><dd>Lloyd Ross and me, University of Cape Town, 2024</dd></div>
+    <div><dt>Built with</dt><dd>Python and TensorFlow. 11,482 clean images and 2,500 in the second set.</dd></div>
+    <div><dt>Limit</dt><dd>Five symbols. We picked the best models using the same images we scored them on, so expect lower scores on fresh ones.</dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/Lloydie010/RSSLO001_LNDACAI001_DSP_Project_Data_Models">Project code, models and data</a></dd></div>
+  </dl>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <h2 id="more-title">Also built</h2>
+  <div class="shelf">
+    <h3>Electronics and control</h3>
+    <ul>
+      <li><b>Plant light monitor.</b> A circuit with no microcontroller that counts when a Monstera gets too much or too little light. The extra parts cost R40.48, under a R50 limit. The light sensors read about five times differently in sunlight and lamplight, so I set the limits by measuring.</li>
+      <li><b>Vacuum Watch.</b> A control-room screen for an invented beam line. When two of three gauges agree there's a leak, it closes the valves around it and keeps them shut until a person resets them. Java and React, built with Claude Code. Simulated data.</li>
+    </ul>
+    <h3>AI you can check</h3>
+    <ul>
+      <li><b><a href="https://github.com/LNDCAI001/voice-correction-guard">Voice correction guard.</a></b> Stops an AI agent from carrying out an action you have just corrected out loud. It blocked all 30 outdated changes in 30 live trials on three synthetic clips.</li>
+      <li><b>Test rig for AI memory systems.</b> Of 106 systems, 68 pass a basic save-and-recall check, 26 fail with a recorded cause and 12 are still blocked.</li>
+    </ul>
+    <h3>Software for people</h3>
+    <ul>
+      <li><b>Pain clinic website.</b> A calm site for a clinic in Durban, with a door that opens as you scroll. A working draft, not live yet.</li>
+      <li><b><a href="https://github.com/LNDCAI001/BlockchainThesis">Patient consent on a blockchain.</a></b> My final-year project: smart contracts where a patient decides which doctor can see a record, and can take that back. A prototype, not audited.</li>
+      <li><b><a href="https://github.com/LNDCAI001/sniper-v2">Used-hardware scanner.</a></b> Compares prices for second-hand computer parts across Korean marketplaces. An experiment, not a shop.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <div class="prose">
+    <p>I studied mechatronics at the University of Cape Town, then spent a year at a South African bank fixing trading software and automating reports. Now I'm in Seoul, building voice AI, test rigs and control systems.</p>
+    <p>I use AI coding agents every day. I decide what to build, write the tests and check the results. That is why the limits sit next to the results.</p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Working on something with moving parts?</h2>
+  <p><a class="mail" href="mailto:caidelander@gmail.com">caidelander@gmail.com</a></p>
+  <p><a href="https://github.com/LNDCAI001">GitHub</a> <a href="https://www.linkedin.com/in/caide-lander-82162023a/">LinkedIn</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
