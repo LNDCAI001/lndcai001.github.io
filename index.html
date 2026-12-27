@@ -19,7 +19,7 @@
   <div class="say">
     <p class="role">Mechatronics engineer, Seoul</p>
     <h1 id="hero-title">The interesting part is where systems meet.</h1>
-    <p class="lead">This robot kept turning too far. Nothing on the board was broken. Follow the fault.</p>
+    <p class="lead">This robot kept turning too far. Here is one cause we found. Follow it through the board.</p>
     <div class="lens" role="group" aria-label="Follow the fault">
       <button type="button" data-step="0" aria-pressed="true"><b>Battery</b><span>8.3 V, not 7.6 V</span></button>
       <button type="button" data-step="1" aria-pressed="false"><b>Motor driver</b><span>passes on 14% more</span></button>
@@ -47,7 +47,7 @@
   <h2 id="robot-title">Maze-solving robot</h2>
   <div class="prose">
     <p>The robot follows lines, measures its distance to objects and remembers which branch had the closest one. Its turns were timed: 2.5 rad/s for 2.1 seconds. That only works if the motors always run at the same speed, and a freshly overcharged battery made them faster.</p>
-    <p>Using the wheel encoders to control turns would have fixed the cause. Our version of that was too unreliable on the hardware, so we fixed the condition instead: only batteries charged to 7.6 V went into the robot.</p>
+    <p>Using the wheel encoders to control turns would have dealt with that. Our version of that was too unreliable on the hardware, so we fixed the condition instead: only batteries charged to 7.6 V went into the robot. How a sensor was mounted may have added to the error, but we never tested the two separately.</p>
     <p>On demo day it solved the maze and detected every object, then failed to return to the closest one.</p>
   </div>
   <dl class="facts">
