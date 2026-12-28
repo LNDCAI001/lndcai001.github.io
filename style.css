@@ -89,6 +89,7 @@ svg text{font:400 17px Hanken,sans-serif;fill:currentColor}
 .sets figcaption{color:var(--soft);font-size:1rem}.sets h3{font-size:1.0625rem;font-weight:600;margin:1.3rem 0 .3rem}.sets ol{list-style:none;margin:0;padding:0}
 .sets li{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;align-items:center;font-size:1.0625rem}
 .sets b{font-weight:600;padding:.42rem .7rem;margin:.16rem 0;background:linear-gradient(var(--rule),var(--rule)) 0/calc(var(--v)*1%) 100% no-repeat}
+.ms b{background-size:calc(var(--v)/12*100%) 100%}
 .sets .other b{background-image:linear-gradient(var(--copper),var(--copper))}
 footer{background:var(--copper);color:oklch(20% .03 60);padding:clamp(4rem,8vw,7rem) var(--gut) 3rem;display:grid;gap:1.4rem}
 .mail{font-size:clamp(1.4rem,.8rem + 2.8vw,3rem);font-weight:600;letter-spacing:-.02em}
@@ -117,7 +118,7 @@ footer p:last-child{display:flex;gap:1.6rem}
   .lead,.prose,.picked{font-size:10.4pt;line-height:1.4}.prose{max-width:none;gap:2mm}.picked{min-height:0}.split{grid-template-columns:1fr 1fr;gap:6mm}.shade{fill:none}svg text,#share text,#speeds text{font-size:19px}.more ul{max-width:none;gap:2mm}.about .prose{max-width:none}.photo{aspect-ratio:735/800;height:auto}.found{min-height:0;margin-top:3mm}
   .case,.more,.about,footer{padding:5mm 0;gap:3mm;break-inside:avoid}.dark{padding:6mm}
   .robot,.more,.about{grid-template-columns:1fr}.facts{grid-template-columns:repeat(4,1fr);gap:2mm 5mm;padding-top:2mm;font-size:9.4pt}dt{font-size:9.4pt}
-  #converter{zoom:.8}#interpreter{zoom:.9}#nest{zoom:.84}#symbols{zoom:.84}.sets h3{font-size:9.5pt;margin:1.5mm 0 .3mm}.sets li{font-size:9pt;grid-template-columns:28mm 1fr;gap:3mm}.sets b{padding:.35mm 2mm;margin:.3mm 0}.gpu,.more{zoom:.8}.about,footer{zoom:.82}.shelf ul{grid-template-columns:1fr 1fr;gap:2mm 6mm}.dark{padding:5mm}
+  #converter{zoom:.8}#interpreter{zoom:.9}#nest{zoom:.84}#symbols,#sharing{zoom:.84}.sets h3{font-size:9.5pt;margin:1.5mm 0 .3mm}.sets li{font-size:9pt;grid-template-columns:28mm 1fr;gap:3mm}.sets b{padding:.35mm 2mm;margin:.3mm 0}.gpu,.more{zoom:.8}.about,footer{zoom:.82}.shelf ul{grid-template-columns:1fr 1fr;gap:2mm 6mm}.dark{padding:5mm}
   .floors li{font-size:9pt;grid-template-columns:44mm 1fr;gap:3mm}.floors b{padding:.35mm 2mm;margin:.3mm 0}.floors b::after{inset:-.3mm auto -.3mm 83.33%}.floors figcaption,.cap{font-size:9pt;margin:1mm 0}.nest img{height:34mm;object-fit:cover}.shelf{gap:2mm}.shelf h3{font-size:11pt}.shelf ul+h3{margin-top:2mm;padding-top:2mm}
   .turns{height:28mm}#trace{height:44mm;width:auto}.read b{font-size:15pt}.board figcaption{font-size:8.6pt}footer{padding:7mm}.mail{font-size:15pt}
 }
